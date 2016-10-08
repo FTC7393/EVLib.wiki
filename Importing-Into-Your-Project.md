@@ -1,0 +1,1 @@
+Importing the library into your project is extremely simple! First, download the latest release `EVLib-release.aar`. You can also click [here](https://github.com/FTC7393/EVLib/raw/master/EVLib-release.aar).
