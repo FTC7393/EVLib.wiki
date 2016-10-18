@@ -1,9 +1,11 @@
-After you have [[set up a RobotCfg|Setting Up Your Robot Config]], you can now write TeleOp and Autonomous OpModes.
+After you have [[set up a RobotCfg|Robot Configuration]], you can now write TeleOp and Autonomous OpModes.
 
 The following is a sample TeleOp program that uses the sample RobotCfg.
 
 ```java
-package org.firstinspires.ftc.teamcode.sample;
+package org.firstinspires.ftc.teamcode.sample.v1;
+
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import ftc.electronvolts.util.Function;
 import ftc.electronvolts.util.Functions;
@@ -12,8 +14,11 @@ import ftc.evlib.opmodes.AbstractTeleOp;
 /**
  * This file was made by the electronVolts, FTC team 7393
  * Date Created: 10/18/16
+ *
+ * A sample TeleOp program that will allow you to control 2 motors with the left and right joysticks
  */
 
+@TeleOp(name="SampleTeleOp V1")
 public class SampleTeleOp extends AbstractTeleOp<SampleRobotCfg> {
     @Override
     protected Function getJoystickScalingFunction() {
