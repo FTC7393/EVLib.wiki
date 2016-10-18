@@ -3,10 +3,13 @@ Before you write an OpMode using the EVLib, you have to make a class that will r
 Here is an example of this configuration class:
 
 ```java
-package org.firstinspires.ftc.teamcode.sample;
+package org.firstinspires.ftc.teamcode.sample.v1;
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import ftc.electronvolts.util.Distance;
+import ftc.electronvolts.util.Time;
+import ftc.electronvolts.util.Velocity;
 import ftc.evlib.hardware.config.RobotCfg;
 import ftc.evlib.hardware.motors.Motor;
 import ftc.evlib.hardware.motors.Motors;
@@ -15,9 +18,15 @@ import ftc.evlib.hardware.motors.TwoMotors;
 /**
  * This file was made by the electronVolts, FTC team 7393
  * Date Created: 10/18/16
+ *
+ * A basic configuration of a robot with 2 motors, and nothing else.
+ * Its purpose is to make the same configuration available to multiple opmodes.
  */
 
 public class SampleRobotCfg extends RobotCfg {
+    //the speed of the robot at 100% power
+    public static final Velocity MAX_SPEED = new Velocity(Distance.fromInches(50), Time.fromSeconds(5));
+
     // this will store the motors of the robot
     private final TwoMotors twoMotors;
 
