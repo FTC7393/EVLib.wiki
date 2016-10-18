@@ -1,5 +1,3 @@
-# RobotCfg
-
 Before you write an OpMode using the EVLib, you have to make a class that will retrieve the devices (such as motors, servos, and sensors) from the hardwareMap.
 
 Here is an example of this configuration class:
