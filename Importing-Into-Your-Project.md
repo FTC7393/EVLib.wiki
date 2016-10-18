@@ -10,3 +10,5 @@ dependencies {
     compile(name: 'EVLib-release', ext: 'aar')
 }
 ```
+
+You are done! [[This page|Setting Up Your Robot Config]] is a sample to get you started on using the library.
