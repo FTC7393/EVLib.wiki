@@ -7,7 +7,7 @@ Before you can make an autonomous program, add the following field to your Robot
 
 This represents your robot's speed at 100% power. You can calculate it or determine it by measuring the distance your robot drives in a certain amount of time. The Distance and Time classes support a variety of units (you could _technically_ express you robot's speed in nautical miles per week).
 
-The following is an Autonomous program that drives forward for 3 feet (using the speed defined in the robot config):
+The following is an Autonomous program that drives forward for 2 feet (using the speed defined in the robot config):
 
 ```java
 package org.firstinspires.ftc.teamcode.sample;
@@ -25,6 +25,8 @@ import ftc.evlib.statemachine.EVStates;
  */
 
 public class SampleAuto extends AbstractAutoOp<SampleRobotCfg> {
+    
+    //define all the possible states for the state machine
     private enum S implements StateName {
         DRIVE,
         STOP
@@ -32,8 +34,13 @@ public class SampleAuto extends AbstractAutoOp<SampleRobotCfg> {
 
     @Override
     public StateMachine buildStates() {
+        //create a new builder for the states, starting with the DRIVE state
         StateMachineBuilder b = new StateMachineBuilder(S.DRIVE);
+        
+        //define the DRIVE state to drive for 2 feet and move to the STOP state 
         b.add(EVStates.drive(S.DRIVE, Distance.fromFeet(2), S.STOP, SampleRobotCfg.MAX_SPEED, robotCfg.getTwoMotors(), 0.5));
+        
+        //define sthe STOP state to be empty (and never exit) so the state machine will stop
         b.addStop(S.STOP);
         return b.build();
     }
