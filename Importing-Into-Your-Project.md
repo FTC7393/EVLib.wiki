@@ -4,4 +4,9 @@ Importing the library into the ftc-app is extremely simple!
 
 2) Copy the downloaded library to the `(your project root)/libs/` directory.
 
-3) Now you need to tell gradle that EVLib is a dependency. In android studio, edit the `FtcRobotController/build.release.gradle` file and add the line `compile(name: 'EVLib-release', ext: 'aar')` inside "dependencies".
+3) Now you need to tell gradle that EVLib is a dependency. In android studio, edit the `TeamCode/build.gradle` file and add the following lines:
+```
+dependencies {
+    compile(name: 'EVLib-release', ext: 'aar')
+}
+```
