@@ -1,8 +1,8 @@
 Before you read this, it might be helpful to read about the [[NMotors]] class first.
 
-Mecanum wheels use diagonal forces to move in any direction. Here is a diagram of the direction of the force of each wheel:
+Mecanum wheels use diagonal forces to move in any direction. Here is a diagram of the direction of the force of each wheel when moving forward:
 
-![mecanum wheel diagram](http://www.gearbox4h.org/mecanumWheels.jpg)
+![This image link is broken. google "mecanum wheels force diagram"](http://www.gearbox4h.org/mecanumWheels.png)
 
 To drive forward/backward, you just power all the wheels forward/backward.
 To turn right, you power the right wheels backward and the left wheels forward, just like normal wheels.
