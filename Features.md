@@ -32,7 +32,7 @@ Note: The wiki is far from done and most features are undocumented.
 ## Planned Features
 * [[OptionsOp]] for selecting options in autonomous
 * [[OctupleLineSensor]] that uses the i2c [SparkFun Line Follower Array](https://www.sparkfun.com/products/13582)
-* [[TaskWeb]] to manage executing and moving between multiple tasks
+* [[TaskWeb]] to manage executing and moving between multiple tasks on the field
 * [[frame grabbing with Vuforia|Vuforia Frame Grabbing]]
 * [[image processing with Vuforia|Vuforia Image Processing]]
 * [[joystick recorder|]] for "playback" in autonomous
