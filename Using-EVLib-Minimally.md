@@ -2,6 +2,7 @@ If you are just starting out with FTC, using this library to its fullest extend 
 1. Edge detection on the joystick buttons. It might not seem like a big deal, but we spent too much time with flags and nested if statements before creating the edge detection.
 2. Management of the motor directions. A few teams last season had trouble with their motors turning in the wrong direction during autonomous. The EVLib can "wrap" a DcMotor object into either a Motor object (no encoder) or a MotorEnc object. It also makes the direction of the motor easy to tell.
 
+[/sample/v0/SampleTeleOp.java](https://github.com/FTC7393/EVLib/blob/master/sample/v0/SampleTeleOp.java)
 ```java
 package org.firstinspires.ftc.teamcode.sample.v0;
 
@@ -65,3 +66,5 @@ public class SampleTeleOp extends OpMode {
     }
 }
 ```
+
+If you want, you can stop here. Or you can move on to [[Robot Configuration]] if you want to learn how to make full use of the library.
