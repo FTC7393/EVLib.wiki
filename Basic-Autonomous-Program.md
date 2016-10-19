@@ -9,6 +9,7 @@ This represents your robot's speed at 100% power. You can calculate it or determ
 
 The following is an Autonomous program that drives forward for 2 feet (using the speed defined in the robot config):
 
+[/sample/v1/SampleAuto.java](https://github.com/FTC7393/EVLib/blob/master/sample/v1/SampleAuto.java)
 ```java
 package org.firstinspires.ftc.teamcode.sample.v1;
 
@@ -76,3 +77,5 @@ public class SampleAuto extends AbstractAutoOp<SampleRobotCfg> {
     }
 }
 ```
+
+You can simplify this autonomous a bit by [[Customizing StateMachineBuilder]].
