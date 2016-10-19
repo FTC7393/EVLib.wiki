@@ -11,4 +11,4 @@ dependencies {
 }
 ```
 
-You are done! [[Using EVLib Minimally]] is a sample to get you started on using the library.
+You are done! You can look at the [[Sample Code]] to get you started on using the library.
