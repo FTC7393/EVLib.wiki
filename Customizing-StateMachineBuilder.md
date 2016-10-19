@@ -41,3 +41,12 @@ public class SampleStateMachineBuilder extends StateMachineBuilder {
 
 }
 ```
+
+Then we can change the drive state line to:
+
+```java
+        //the new code (more readable and less tedious to type):
+        b.addDrive(S.DRIVE, Distance.fromFeet(2), S.STOP, 0.5);
+```
+
+I might not seem like a big improvement, but it makes a huge difference when you have 20 drive states and you are trying to debug.
