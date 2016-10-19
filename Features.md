@@ -1,8 +1,6 @@
 Note: The wiki is far from done and most features are undocumented.
 
 ## Features
-* [[frame grabbing with OpenCV|OpenCV Frame Grabbing]]
-* [[image processing with OpenCV|OpenCV Image Processing]]
 * [[robot configuration|Robot Configuration]]
 * [[the Motor interfaces|Motor and MotorEnc]]
 * [[creating motors and continuous servos|Creating Motors]]
@@ -20,6 +18,8 @@ Note: The wiki is far from done and most features are undocumented.
 * [[EVStateMachineBuilder|EVStateMachineBuilder]]
 * [[analog sensors|Analog Sensors]]
 * [[digital sensors|Digital Sensors]]
+* [[frame grabbing with OpenCV|OpenCV Frame Grabbing]]
+* [[image processing with OpenCV|OpenCV Image Processing]]
 * [[line sensor|CalibratedLineSensor]]
 * [[double line sensor|DoubleLineSensor]]
 * [[color sensor|ColorSensor]]
