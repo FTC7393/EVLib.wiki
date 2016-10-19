@@ -2,6 +2,7 @@ After you have [[set up a RobotCfg|Robot Configuration]], you can now write Tele
 
 The following is a sample TeleOp program that uses the sample RobotCfg.
 
+[/sample/v1/SampleTeleOp.java](https://github.com/FTC7393/EVLib/blob/master/sample/v1/SampleTeleOp.java)
 ```java
 package org.firstinspires.ftc.teamcode.sample.v1;
 
@@ -64,3 +65,5 @@ public class SampleTeleOp extends AbstractTeleOp<SampleRobotCfg> {
     }
 }
 ```
+
+The next step is to make a [[Basic Autonomous Program]].
