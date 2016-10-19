@@ -12,6 +12,7 @@ You can also specify the speed if you want the servo to turn more slowly:
 
 The following is the new TeleOp program with the servos added.
 
+[/sample/v3/SampleTeleOp.java](https://github.com/FTC7393/EVLib/blob/master/sample/v3/SampleTeleOp.java)
 ```java
 package org.firstinspires.ftc.teamcode.sample.v3;
 
@@ -124,3 +125,5 @@ public class SampleTeleOp extends AbstractTeleOp<SampleRobotCfg> {
     }
 }
 ```
+
+The next step is [[Adding Servos to Autonomous]].
