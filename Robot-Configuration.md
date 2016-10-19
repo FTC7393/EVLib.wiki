@@ -2,6 +2,7 @@ Before you write an OpMode using the EVLib, you have to make a class that will r
 
 Here is an example of this configuration class:
 
+[/sample/v1/SampleRobotCfg.java](https://github.com/FTC7393/EVLib/blob/master/sample/v1/SampleRobotCfg.java)
 ```java
 package org.firstinspires.ftc.teamcode.sample.v1;
 
@@ -56,3 +57,5 @@ public class SampleRobotCfg extends RobotCfg {
     }
 }
 ```
+
+The next step is to bring the robot to life with a [[Basic TeleOp Program]]
