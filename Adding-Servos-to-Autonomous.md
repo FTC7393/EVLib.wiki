@@ -1,6 +1,7 @@
 Adding servos to the autonomous is a bit more tricky than adding them to TeleOp.
 First we have to add convenience methods in the SampleStateMachineBuilder
 
+[/sample/v3/SampleStateMachineBuilder.java](https://github.com/FTC7393/EVLib/blob/master/sample/v3/SampleStateMachineBuilder.java)
 ```java
 package org.firstinspires.ftc.teamcode.sample.v3;
 
@@ -72,7 +73,8 @@ public class SampleStateMachineBuilder extends StateMachineBuilder {
 
 Then comes the easy part -- adding the servo init and turn states to the autonomous:
 
-``java
+[/sample/v3/SampleAuto.java](https://github.com/FTC7393/EVLib/blob/master/sample/v3/SampleAuto.java)
+```java
 package org.firstinspires.ftc.teamcode.sample.v3;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -149,3 +151,5 @@ public class SampleAuto extends AbstractAutoOp<SampleRobotCfg> {
     }
 }
 ```
+
+This concludes the tutorial for now. Check back later for more updates and sample code.
