@@ -4,4 +4,4 @@ EVLib is designed to assist in the development of very powerful FTC autonomous p
 
 This wiki is extremely incomplete!
 
-For starters, check [this page|Importing Into Your Project] for instructions on importing into your project.
+For starters, check [[this page|Importing Into Your Project]] for instructions on importing into your project.
