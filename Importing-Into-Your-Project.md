@@ -11,4 +11,4 @@ dependencies {
 }
 ```
 
-You are done! [[This page|Setting Up Your Robot Config]] is a sample to get you started on using the library.
+You are done! [[Using EVLib Minimally]] is a sample to get you started on using the library.
