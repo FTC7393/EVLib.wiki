@@ -1,5 +1,6 @@
 Here is the SampleRobotConfig with the servo names and presets added:
 
+[/sample/v3/SampleRobotCfg.java](https://github.com/FTC7393/EVLib/blob/master/sample/v3/SampleRobotCfg.java)
 ```java
 package org.firstinspires.ftc.teamcode.sample.v3;
 
@@ -111,3 +112,5 @@ public class SampleRobotCfg extends RobotCfg {
     }
 }
 ```
+
+With the servos now configured, we can move on to [[Adding Servos to TeleOp]]
