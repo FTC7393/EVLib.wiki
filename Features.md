@@ -4,6 +4,7 @@ Note: The wiki is far from done and most features are undocumented.
 * [[frame grabbing with OpenCV|OpenCV Frame Grabbing]]
 * [[image processing with OpenCV|OpenCV Image Processing]]
 * [[robot configuration|Robot Configuration]]
+* [[the Motor interfaces|Motor and MotorEnc]]
 * [[creating motors|Creating Motors]]
 * [[grouping multiple motors|Grouping Motors]]
 * [[driving mecanum wheels|Mecanum Wheels]]
