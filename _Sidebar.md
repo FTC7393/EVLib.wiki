@@ -1,4 +1,4 @@
-[[Home]] | [[Progress]]
+[[Home]] | [[Features]]
 
 This guide will step through the basics of how to set up OpModes using EVLib.
 
