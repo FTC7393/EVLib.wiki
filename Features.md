@@ -10,7 +10,7 @@ Note: The wiki is far from done and most features are undocumented.
 * [[servo configuration|Servo Config]]
 * [[servo speed control|Servo Speed Control]]
 * [[servo presets|Servo Presets]]
-* [[abstract opmodes|AbstractOpMode]]
+* [[abstract opmodes|AbstractOp]]
 * [[abstract teleop|AbstractTeleOp]]
 * [[abstract autonomous|AbstractAutoOp]]
 * [[abstract servo tune op|AbstractServoTuneOp]]
