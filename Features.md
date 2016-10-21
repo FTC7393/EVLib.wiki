@@ -16,6 +16,7 @@ Note: The wiki is far from done and most features are undocumented.
 * [[abstract servo tune op|AbstractServoTuneOp]]
 * [[gamepad button edge detection|Gamepad Edge Detection]]
 * [[gamepad joystick scaling|Gamepad Joystick Scaling]]
+* [[wrapping the gamepads|GamepadManager]]
 * [[EVStates factory class|EVStates]]
 * [[EVEndConditions factory class|EVEndConditions]]
 * [[EVStateMachineBuilder|EVStateMachineBuilder]]
