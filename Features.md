@@ -13,7 +13,7 @@ Note: The wiki is far from done and most features are undocumented.
 * [[abstract opmodes|AbstractOp]]
 * [[abstract teleop|AbstractTeleOp]]
 * [[abstract autonomous|AbstractAutoOp]]
-* [[abstract servo tune op|AbstractServoTuneOp]]
+* [[tuning the servo presets|AbstractServoTuneOp]]
 * [[gamepad button edge detection and joystick scaling|GamepadManager]]
 * [[EVStates factory class|EVStates]]
 * [[EVEndConditions factory class|EVEndConditions]]
