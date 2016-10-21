@@ -1,6 +1,6 @@
-The GamepadManager adds [[edge detection|Gamepad Edge Detection]] to all the gamepad buttons and [[analog scaling|Gamepad Joystick Scaling]] to the joysticks and left/right triggers.
+The GamepadManager adds edge detection to all the gamepad buttons and analog scaling to the joysticks and left/right triggers.
 
-You can use it by first creating a new GamepadManager. You have to pass in the gamepad and a function to scale the analog values with.
+You can use it by first creating a new GamepadManager. You have to pass in the gamepad and a Function to scale the analog values with.
 
 ```java
 driver1 = new GamepadManager(gamepad1, Functions.squared());
