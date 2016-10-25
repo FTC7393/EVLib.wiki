@@ -26,3 +26,9 @@ AnalogSensor distSensor = Sensors.analogSensor(analogInput);
 //To combine on one line:
 AnalogSensor lightSensor = Sensors.analogSensor(hardwareMap.analogInput.get("lightSensor"));
 ```
+
+To get the value of a sensor, call the getValue() method:
+
+```java
+telemetry.addData("distance sensor", distSensor.getValue());
+```
