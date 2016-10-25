@@ -32,3 +32,5 @@ To get the value of a sensor, call the getValue() method:
 ```java
 telemetry.addData("distance sensor", distSensor.getValue());
 ```
+
+See also: [[Digital Sensors]]
