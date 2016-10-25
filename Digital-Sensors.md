@@ -27,4 +27,10 @@ DigitalSensor limitSwitch = Sensors.digitalSensor(digitalInput);
 DigitalSensor button = Sensors.digitalSensor(hardwareMap.digitalChannel.get("button"));
 ```
 
+To get the value of a DigitalSensor, call the getValue() method which returns a Boolean.
+
+```java
+teletry.addData("limit switch pressed?", limitSwitch.getValue());
+```
+
 See also: [[Analog Sensors]]
