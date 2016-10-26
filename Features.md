@@ -27,7 +27,7 @@ Note: The wiki is far from done and most features are undocumented.
 * [[color sensor|ColorSensor]]
 * [[line finder|LineFinder]]
 * [[averaging analog sensors|AveragedSensor]]
-* [[global telemetry|Telemetry]]
+* [[global telemetry|Telem]]
 * [[step timer for logging|StepTimer]]
 * [[(very) basic file utilities|FileUtil]]
 
