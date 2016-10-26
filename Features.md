@@ -1,4 +1,4 @@
-Note: The wiki is far from done and most features are undocumented.
+Note: The documentation is incomplete and most features only have basic information.
 
 ## Features
 * [[robot configuration|Robot Configuration]]
