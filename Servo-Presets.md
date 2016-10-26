@@ -1,4 +1,4 @@
-The idea of servo presets is to replace "magic numbers" (numbers whose purpose is not obvious) with named servo positions. For example, instead of something ```7.341```, you can write ```ArmServoPresets.LEFT```.
+The idea of servo presets is to replace "magic numbers" (numbers whose purpose is not obvious) with named servo positions. For example, instead of ```7.341```, you can write ```ArmServoPresets.LEFT``` -- much more readable.
 
 Another feature of the servo presets is that you can modify the preset values without changing the app and re-uploading to the phone.
 
