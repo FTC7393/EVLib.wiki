@@ -28,7 +28,7 @@ Note: The wiki is far from done and most features are undocumented.
 * [[line finder|LineFinder]]
 * [[averaging analog sensors|AveragedSensor]]
 * [[global telemetry|Telemetry]]
-* [[step timer for logging|Step Timer]]
+* [[step timer for logging|StepTimer]]
 * [[(very) basic file utilities|FileUtil]]
 
 ## Planned Features
