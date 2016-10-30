@@ -14,6 +14,7 @@ Note: The documentation is incomplete and most features only have basic informat
 * [[abstract teleop|AbstractTeleOp]]
 * [[abstract autonomous|AbstractAutoOp]]
 * [[tuning the servo presets|AbstractServoTuneOp]]
+* [[selecting options for autonomous|AbstractOptionsOp]]
 * [[gamepad button edge detection and joystick scaling|GamepadManager]]
 * [[EVStates factory class|EVStates]]
 * [[EVEndConditions factory class|EVEndConditions]]
@@ -32,7 +33,6 @@ Note: The documentation is incomplete and most features only have basic informat
 * [[(very) basic file utilities|FileUtil]]
 
 ## Planned Features
-* [[OptionsOp]] for selecting options in autonomous
 * [[OctupleLineSensor]] that uses the i2c [SparkFun Line Follower Array](https://www.sparkfun.com/products/13582)
 * [[TaskWeb]] to manage executing and moving between multiple tasks on the field
 * [[frame grabbing with Vuforia|Vuforia Frame Grabbing]]
