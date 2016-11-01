@@ -11,3 +11,6 @@ The following classes have been changed since their pages were made:
 * [[EVStates]]
 * [[VuforiaFrameGrabberInit]]
 * [[FtcRobotControllerActivity]]
+* [[TaskWeb]]
+* [[RealFrameGrabber]]
+* [[ftc/evlib/vision/processors]]
