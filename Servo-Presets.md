@@ -4,7 +4,9 @@ Another feature of the servo presets is that you can modify the preset values wi
 
 The way these two features are implemented is that each servo has an enum of presets:
 ```java
-    //this stores all the possible values for the arm servo
+    /**
+     * all the possible values for the arm servo
+     */
     public enum ArmServoPresets {
         LEFT,
         MIDDLE,
@@ -12,7 +14,35 @@ The way these two features are implemented is that each servo has an enum of pre
     }
 ```
 
-and each RobotCfg has a list of servos, each of which has a hardware name (such as ```"armServo"```) and a list of presets determined from the enum (such as ```ArmServoPresets.values()```)
+and each RobotCfg has a list of servos, each of which has a hardware name (such as ```"armServo"```) and a list of presets determined from the enum (such as ```ArmServoPresets.values()```):
+```java
+    /**
+     * defines all the servos on the robot
+     */
+    public enum SampleServoName implements ServoName {
+        //enum name("hardware name", preset enum.values()),
+        ARM_SERVO("armServo", ArmServoPresets.values()),
+        LEG_SERVO("legServo", LegServoPresets.values());
+
+        private final String hardwareName;
+        private final Enum[] presets;
+
+        SampleServoName(String hardwareName, Enum[] presets) {
+            this.hardwareName = hardwareName;
+            this.presets = presets;
+        }
+
+        @Override
+        public String getHardwareName() {
+            return hardwareName;
+        }
+
+        @Override
+        public Enum[] getPresets() {
+            return presets;
+        }
+    }
+```
 
 To actually enter the preset values, you need to make and run a ServoTuneOp:
 
@@ -48,7 +78,7 @@ import ftc.evlib.opmodes.AbstractServoTuneOp;
 @TeleOp(name="SampleServoTuneOp")
 public class SampleServoTuneOp extends AbstractServoTuneOp {
     @Override
-    protected RobotCfg createHardwareCfg() {
+    protected RobotCfg createRobotCfg() {
         //create a new SampleRobotConfig and return it.
         //the superclass will extract the servos and do the rest.
         return new SampleRobotCfg(hardwareMap);
