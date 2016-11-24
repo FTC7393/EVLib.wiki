@@ -1,16 +1,3 @@
 The following classes have been changed since their pages were made:
 
-* [[AbstractOp]]
-* [[AbstractOptionsOp]]
-* [[AbstractServoTuneOp]]
-* [[AbstractTeleOp]]
-* [[LineSensorArray]]
-* [[DoubleLineSensorArray]]
-* [[SingleLineSensorArray]]
-* [[Sensors]]
-* [[EVStates]]
-* [[VuforiaFrameGrabberInit]]
-* [[FtcRobotControllerActivity]]
-* [[TaskWeb]]
-* [[RealFrameGrabber]]
-* [[ftc/evlib/vision/processors]]
+* None right now!
