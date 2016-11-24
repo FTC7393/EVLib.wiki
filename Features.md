@@ -31,10 +31,10 @@ Note: The documentation is incomplete and most features only have basic informat
 * [[global telemetry|Telem]]
 * [[step timer for logging|StepTimer]]
 * [[(very) basic file utilities|FileUtil]]
-
-## Planned Features
-* [[OctupleLineSensor]] that uses the i2c [SparkFun Line Follower Array](https://www.sparkfun.com/products/13582)
-* [[TaskWeb]] to manage executing and moving between multiple tasks on the field
+* [[LineSensorArray]] that uses the i2c [SparkFun Line Follower Array](https://www.sparkfun.com/products/13582)
 * [[frame grabbing with Vuforia|Vuforia Frame Grabbing]]
 * [[image processing with Vuforia|Vuforia Image Processing]]
-* [[joystick recorder|]] for "playback" in autonomous
+* [[Joystick Recorder]] for "playback" in autonomous
+
+## Planned Features
+* [[TaskWeb]] to manage executing and moving between multiple tasks on the field
