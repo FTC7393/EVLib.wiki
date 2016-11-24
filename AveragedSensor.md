@@ -9,6 +9,8 @@ package ftc.evlib.hardware.sensors;
  * Date Created: 3/16/16
  * <p>
  * report the average of the last N values of a sensor as the value
+ *
+ * @see AnalogSensor
  */
 public class AveragedSensor implements AnalogSensor {
     private final AnalogSensor sensor;
@@ -28,6 +30,9 @@ public class AveragedSensor implements AnalogSensor {
         readings = new double[numReadings];
     }
 
+    /**
+     * @return true once the first numReadings have been read
+     */
     public boolean isReady() {
         return ready;
     }
