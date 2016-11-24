@@ -11,25 +11,45 @@ import java.util.Collections;
 import java.util.List;
 
 import ftc.electronvolts.util.Utility;
+import ftc.electronvolts.util.units.Velocity;
 
 /**
  * This file was made by the electronVolts, FTC team 7393
  * Date Created: 9/12/16
  * <p/>
- * The general case for a collection of N motors.
+ * A general controller for a collection of N motors.
  * Knows how to run the motors given a list of Doubles.
  * Can normalize the powers/speeds before running if requested.
+ * Subclasses can have fixed numbers of motors
+ *
+ * @see Motor
+ * @see MotorEnc
+ * @see TwoMotors
+ * @see FourMotors
  */
 public class NMotors {
+    /**
+     * the list of motors that are grouped
+     */
     private final List<Motor> motors;
+
+    /**
+     * whether or not to use speed mode on the motors
+     */
     private final boolean useSpeedMode;
 
     /**
-     * @param motors       the list of motors
-     * @param useSpeedMode true if encoder-regulated speed mode is desired
-     * @param stopBehavior what to do when the power/speed is 0
+     * the measured maximum speed of the robot
      */
-    public NMotors(List<Motor> motors, boolean useSpeedMode, Motor.StopBehavior stopBehavior) {
+    private final Velocity maxRobotSpeed;
+
+    /**
+     * @param motors        the list of motors
+     * @param useSpeedMode  true if encoder-regulated speed mode is desired
+     * @param stopBehavior  what to do when the power/speed is 0
+     * @param maxRobotSpeed the measured maximum speed of the robot
+     */
+    public NMotors(List<Motor> motors, boolean useSpeedMode, Motor.StopBehavior stopBehavior, Velocity maxRobotSpeed) {
         //if using speed mode, the motors need to have encoders
         if (useSpeedMode) {
             for (int i = 0; i < motors.size(); i++) {
@@ -40,7 +60,15 @@ public class NMotors {
         }
         this.motors = motors;
         this.useSpeedMode = useSpeedMode;
+        this.maxRobotSpeed = maxRobotSpeed.abs();
         setStopBehavior(stopBehavior);
+    }
+
+    /**
+     * @return the measured maximum speed of the robot
+     */
+    public Velocity getMaxRobotSpeed() {
+        return maxRobotSpeed;
     }
 
     /**
@@ -108,41 +136,12 @@ public class NMotors {
         }
     }
 
+    /**
+     * stop all the motors
+     */
     public void stopMotors() {
         //create a list of the same length as motors filled with zeroes
         runMotors(new ArrayList<>(Collections.nCopies(motors.size(), 0.0)));
-    }
-
-}
-```
-
-This is somewhat useful, but whenever you need to set the powers, you have to build a list.
-
-This problem is solved with the TwoMotors class. It extends NMotors and only allows two values to be passed in.
-
-[ftc/evlib/hardware/motors/TwoMotors.java](https://github.com/FTC7393/EVLib/blob/master/EVLib/src/main/java/ftc/evlib/hardware/motors/TwoMotors.java)
-```java
-package ftc.evlib.hardware.motors;
-
-import com.google.common.collect.ImmutableList;
-
-/**
- * This file was made by the electronVolts, FTC team 7393
- * Date Created: 9/12/16
- * <p>
- * An subclass of NMotorRobot that provides convenience methods for passing in 2 values.
- */
-public class TwoMotors extends NMotors {
-    public TwoMotors(Motor leftMotor, Motor rightMotor, boolean useSpeedMode, Motor.StopBehavior stopBehavior) {
-        super(ImmutableList.of(leftMotor, rightMotor), useSpeedMode, stopBehavior);
-    }
-
-    public void runMotorsNormalized(double leftValue, double rightValue) {
-        runMotorsNormalized(ImmutableList.of(leftValue, rightValue));
-    }
-
-    public void runMotors(double leftValue, double rightValue) {
-        runMotors(ImmutableList.of(leftValue, rightValue));
     }
 }
 ```
