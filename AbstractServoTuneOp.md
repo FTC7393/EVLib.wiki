@@ -42,15 +42,12 @@ import ftc.evlib.util.FileUtil;
  *
  * Subclass example:
  *
- * <code>
- *
  * @TeleOp(name = "MyRobot ServoTuneOp")
  * public class MyRobotServoTuneOp extends AbstractServoTuneOp {
  * @Override protected RobotCfg createRobotCfg() {
  * return new MyRobotCfg(hardwareMap);
  * }
  * }
- * </code>
  *
  * How to operate:
  * Use the dpad up and down to cycle through all the servos
