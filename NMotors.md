@@ -16,7 +16,7 @@ import ftc.electronvolts.util.units.Velocity;
 /**
  * This file was made by the electronVolts, FTC team 7393
  * Date Created: 9/12/16
- * <p/>
+ * 
  * A general controller for a collection of N motors.
  * Knows how to run the motors given a list of Doubles.
  * Can normalize the powers/speeds before running if requested.
