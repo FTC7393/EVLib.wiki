@@ -27,7 +27,7 @@ import ftc.electronvolts.util.Functions;
 /**
  * This file was made by the electronVolts, FTC team 7393
  * Date Created: 1/9/16
- * <p>
+ * 
  * This class wraps a gamepad and adds:
  * Edge detection to the digital inputs (buttons and dpad) {@see DigitalInputEdgeDetector}
  * Scaling to the analog inputs (joysticks and triggers) {@see AnalogInputScaler}
