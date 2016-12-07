@@ -11,7 +11,7 @@ import static ftc.evlib.driverstation.Telem.telemetry;
 /**
  * This file was made by the electronVolts, FTC team 7393
  * Date Created: 4/10/16
- * <p>
+ * 
  * Combines two line sensors and an LED-powered color sensor to detect the color of lines
  *
  * @see ColorSensor
