@@ -7,7 +7,7 @@ package ftc.evlib.hardware.sensors;
 /**
  * This file was made by the electronVolts, FTC team 7393
  * Date Created: 3/16/16
- * <p>
+ * 
  * report the average of the last N values of a sensor as the value
  *
  * @see AnalogSensor
