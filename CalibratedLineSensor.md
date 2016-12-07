@@ -8,7 +8,7 @@ package ftc.evlib.hardware.sensors;
 /**
  * This file was made by the electronVolts, FTC team 7393
  * Date Created: 3/8/16
- * <p>
+ * 
  * manages threshold calculation for the line sensor
  *
  * @see AnalogSensor
