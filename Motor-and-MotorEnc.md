@@ -9,7 +9,7 @@ package ftc.evlib.hardware.motors;
 /**
  * This file was made by the electronVolts, FTC team 7393
  * Date Created: 9/11/16
- * <p>
+ * 
  * Wrapper class for the DcMotor.
  * This represents the functions a motor without an encoder can do.
  *
