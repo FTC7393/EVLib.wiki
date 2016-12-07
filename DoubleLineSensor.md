@@ -10,7 +10,7 @@ package ftc.evlib.hardware.sensors;
 /**
  * This file was made by the electronVolts, FTC team 7393
  * Date Created: 3/8/16
- * <p>
+ * 
  * Manages two line sensors to tell where the robot is relative to the line
  *
  * @see CalibratedLineSensor
