@@ -12,9 +12,9 @@ import com.qualcomm.robotcore.hardware.LED;
 /**
  * This file was made by the electronVolts, FTC team 7393
  * Date Created: 3/22/16
- * <p>
+ * 
  * Uses LEDs and a photoresistor to detect the color of a line on the mat
- * <p>
+ * 
  * --- light red blue
  * mat    35 250 250
  * red
