@@ -13,7 +13,7 @@ import ftc.evlib.hardware.config.RobotCfg;
 /**
  * This file was made by the electronVolts, FTC team 7393
  * Date Created: 9/12/16
- * <p>
+ * 
  * extends AbstractOp and adds gamepad edge detection and scaling, and a 2 minute timer
  *
  * @see AbstractOp
