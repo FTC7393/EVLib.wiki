@@ -2,7 +2,7 @@ Currently in the autonomous we have the following:
 
 ```java
         //define the DRIVE state to drive for 2 feet and move to the STOP state
-        b.add(EVStates.drive(S.DRIVE, S.STOP, Distance.fromFeet(2), SampleRobotCfg.MAX_SPEED, robotCfg.getTwoMotors(), 0.5));
+        b.add(EVStates.drive(S.DRIVE, S.STOP, Distance.fromFeet(2), robotCfg.getTwoMotors(), 0.5));
 ```
 
 It would be nice if we didn't have to specify the robot's max speed and the motors to use for each drive state.
@@ -24,6 +24,7 @@ package org.firstinspires.ftc.teamcode.sample.v2;
 import ftc.electronvolts.statemachine.StateMachineBuilder;
 import ftc.electronvolts.statemachine.StateName;
 import ftc.electronvolts.util.units.Distance;
+import ftc.evlib.hardware.motors.TwoMotors;
 import ftc.evlib.statemachine.EVStates;
 
 /**
@@ -31,41 +32,39 @@ import ftc.evlib.statemachine.EVStates;
  * Date Created: 10/18/16
  *
  * A sample extension of the StateMachineBuilder.
- * This subclass adds one convenience method for any opmodes that use the SampleRobotConfig.
+ * This subclass adds one convenience method for autonomous opmodes.
  */
 
 public class SampleStateMachineBuilder extends StateMachineBuilder {
     /**
-     * The SampleRobotCfg to get the drive motors from
+     * The drive motors
      */
-    private final SampleRobotCfg sampleRobotCfg;
+    private final TwoMotors twoMotors;
 
     /**
-     * Create a SampleStateMachineBuilder, passing it the SampleRobotCfg
-     * The SampleRobotCfg's drive motors will be passed to the drive state every time
+     * Create a SampleStateMachineBuilder, passing it the drive motors
+     * The drive motors will be passed to the drive state every time
      *
      * @param firstStateName the state to start with
-     * @param sampleRobotCfg the robot's configuration
+     * @param twoMotors      the robot's drive motors
      */
-    public SampleStateMachineBuilder(StateName firstStateName, SampleRobotCfg sampleRobotCfg) {
+    public SampleStateMachineBuilder(StateName firstStateName, TwoMotors twoMotors) {
         super(firstStateName);
-        this.sampleRobotCfg = sampleRobotCfg;
+        this.twoMotors = twoMotors;
     }
 
     /**
      * convenience method for adding a drive state
      *
-     * @param stateName the name of the state
+     * @param stateName     the name of the state
      * @param nextStateName the name of the state to go to after the drive is complete
-     * @param distance the distance to drive
-     * @param velocity the velocity to drive at
+     * @param distance      the distance to drive
+     * @param velocity      the velocity to drive at
      */
     public void addDrive(StateName stateName, StateName nextStateName, Distance distance, double velocity) {
         //add the drive state with the motors and speed from sampleRobotCfg
-        add(EVStates.drive(stateName, nextStateName, distance, SampleRobotCfg.MAX_SPEED, sampleRobotCfg.getTwoMotors(), velocity));
+        add(EVStates.drive(stateName, nextStateName, distance, twoMotors, velocity));
     }
-
-
 }
 ```
 
@@ -77,10 +76,13 @@ Here is the autonomous with both changes:
 ```java
 package org.firstinspires.ftc.teamcode.sample.v2;
 
+import com.google.common.collect.ImmutableList;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import ftc.electronvolts.statemachine.StateMachine;
 import ftc.electronvolts.statemachine.StateName;
+import ftc.electronvolts.util.InputExtractor;
+import ftc.electronvolts.util.files.Logger;
 import ftc.electronvolts.util.units.Distance;
 import ftc.evlib.opmodes.AbstractAutoOp;
 
@@ -92,7 +94,7 @@ import ftc.evlib.opmodes.AbstractAutoOp;
  * This one uses a custom builder
  */
 
-@Autonomous(name="SampleAuto V2")
+@Autonomous(name = "SampleAuto V2")
 public class SampleAuto extends AbstractAutoOp<SampleRobotCfg> {
 
     /**
@@ -107,13 +109,13 @@ public class SampleAuto extends AbstractAutoOp<SampleRobotCfg> {
     @Override
     public StateMachine buildStates() {
         //create a new builder for the states, starting with the DRIVE state
-        //this time we are using the custom builder and passing it the robotCfg
-        SampleStateMachineBuilder b = new SampleStateMachineBuilder(S.DRIVE, robotCfg);
+        //this time we are using the custom builder and passing it the drive motors from the robotCfg
+        SampleStateMachineBuilder b = new SampleStateMachineBuilder(S.DRIVE, robotCfg.getTwoMotors());
 
         //define the DRIVE state to drive for 2 feet and move to the STOP state
 
-        //the old code without the custom buider:
-//        b.add(EVStates.drive(S.DRIVE, S.STOP, Distance.fromFeet(2), SampleRobotCfg.MAX_SPEED, robotCfg.getTwoMotors(), 0.5));
+        //the old code without the custom builder:
+//        b.add(EVStates.drive(S.DRIVE, S.STOP, Distance.fromFeet(2), robotCfg.getTwoMotors(), 0.5));
 
         //the new code (more readable and less tedious to type):
         b.addDrive(S.DRIVE, S.STOP, Distance.fromFeet(2), 0.5);
@@ -128,6 +130,32 @@ public class SampleAuto extends AbstractAutoOp<SampleRobotCfg> {
     @Override
     protected SampleRobotCfg createRobotCfg() {
         return new SampleRobotCfg(hardwareMap);
+    }
+
+    @Override
+    protected Logger createLogger() {
+        //it will save logs in /FTC/logs/autonomous[....].csv on the robot controller phone
+        return new Logger("autonomous", ".csv", ImmutableList.of(
+                //each one of these is a column in the log file
+                new Logger.Column("state", new InputExtractor<StateName>() {
+                    @Override
+                    public StateName getValue() {
+                        return stateMachine.getCurrentStateName();
+                    }
+                }),
+                new Logger.Column("leftMotor power", new InputExtractor<Double>() {
+                    @Override
+                    public Double getValue() {
+                        return robotCfg.getTwoMotors().getValue(0);
+                    }
+                }),
+                new Logger.Column("rightMotor power", new InputExtractor<Double>() {
+                    @Override
+                    public Double getValue() {
+                        return robotCfg.getTwoMotors().getValue(1);
+                    }
+                })
+        ));
     }
 
     @Override
@@ -152,6 +180,6 @@ public class SampleAuto extends AbstractAutoOp<SampleRobotCfg> {
 }
 ```
 
-I might not seem like a big improvement, but it makes a huge difference when you have upwards of 20 drive states you are trying to debug.
+I might not seem like a big improvement, but it makes a huge difference when you have upwards of 20 drive states you are trying to debug. It can also be applied to states that take more parameters, such as a gyro turn which needs [[TwoMotors|NMotors]], a GyroSensor, and a rotation speed (which could then be the same for all gyro turns).
 
 The next step is to use [[Servo Presets]] to add some features to the servos.
