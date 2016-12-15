@@ -2,7 +2,7 @@ Before you can make an autonomous program, add the following field to your Robot
 
 ```java
     //the speed of the robot at 100% power
-    public static final Velocity MAX_SPEED = new Velocity(Distance.fromInches(50), Time.fromSeconds(5));
+    private static final Velocity MAX_SPEED = new Velocity(Distance.fromInches(50), Time.fromSeconds(5));
 ```
 
 This represents your robot's speed at 100% power. You can calculate it or determine it by measuring the distance your robot drives in a certain amount of time. The Distance and Time classes support a variety of units (you could _technically_ express you robot's speed in nautical miles per week).
@@ -18,6 +18,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import ftc.electronvolts.statemachine.StateMachine;
 import ftc.electronvolts.statemachine.StateMachineBuilder;
 import ftc.electronvolts.statemachine.StateName;
+import ftc.electronvolts.util.files.Logger;
 import ftc.electronvolts.util.units.Distance;
 import ftc.evlib.opmodes.AbstractAutoOp;
 import ftc.evlib.statemachine.EVStates;
@@ -29,7 +30,7 @@ import ftc.evlib.statemachine.EVStates;
  * A sample autonomous that drives forward for 2 feet.
  */
 
-@Autonomous(name="SampleAuto V1")
+@Autonomous(name = "SampleAuto V1")
 public class SampleAuto extends AbstractAutoOp<SampleRobotCfg> {
 
     /**
@@ -47,7 +48,7 @@ public class SampleAuto extends AbstractAutoOp<SampleRobotCfg> {
         StateMachineBuilder b = new StateMachineBuilder(S.DRIVE);
 
         //define the DRIVE state to drive for 2 feet and move to the STOP state
-        b.add(EVStates.drive(S.DRIVE, S.STOP, Distance.fromFeet(2), SampleRobotCfg.MAX_SPEED, robotCfg.getTwoMotors(), 0.5));
+        b.add(EVStates.drive(S.DRIVE, S.STOP, Distance.fromFeet(2), robotCfg.getTwoMotors(), 0.5));
 
         //define the STOP state to be empty (and never exit) so the state machine will stop
         b.addStop(S.STOP);
@@ -59,6 +60,11 @@ public class SampleAuto extends AbstractAutoOp<SampleRobotCfg> {
     @Override
     protected SampleRobotCfg createRobotCfg() {
         return new SampleRobotCfg(hardwareMap);
+    }
+
+    @Override
+    protected Logger createLogger() {
+        return null;
     }
 
     @Override
