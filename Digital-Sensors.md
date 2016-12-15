@@ -27,7 +27,7 @@ DigitalInput digitalInput = hardwareMap.touchSensor.get("limitSwitch");
 DigitalSensor limitSwitch = Sensors.digitalSensor(digitalInput);
 
 //To combine on one line:
-DigitalSensor button = Sensors.digitalSensor(hardwareMap.digitalChannel.get("button"));
+DigitalSensor button = Sensors.digitalSensor(hardwareMap, "button");
 ```
 
 To get the value of a DigitalSensor, call the getValue() method which returns a Boolean.
