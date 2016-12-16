@@ -9,7 +9,7 @@ package ftc.evlib.hardware.motors;
 /**
  * This file was made by the electronVolts, FTC team 7393
  * Date Created: 9/11/16
- * 
+ * <p>
  * Wrapper class for the DcMotor.
  * This represents the functions a motor without an encoder can do.
  *
@@ -20,18 +20,10 @@ public interface Motor {
     /**
      * The different modes the motor can be in
      */
-    enum MotorMode {
+    enum Mode {
         POWER, //directly control the power
         SPEED, //enable a feedback loop to correct speed (requires encoders)
-        POSITION //turn the motor towards a certain encoder position (required encoders)
-    }
-
-    /**
-     * What to do when the motor is stopped
-     */
-    enum StopBehavior {
-        BRAKE, //keep the motor from turning further
-        FLOAT //let the motor turn freely
+        POSITION //turn the motor to a certain encoder position (requires encoders)
     }
 
     /**
@@ -46,14 +38,12 @@ public interface Motor {
      *
      * @return the current mode
      */
-    MotorMode getMode();
+    Mode getMode();
 
     /**
-     * Tell the motor to brake or float when it stops
-     *
-     * @param stopBehavior what to do when the motor is stopped
+     * Sends motor commands to the motor controller
      */
-    void setStopBehavior(StopBehavior stopBehavior);
+    void update();
 }
 ```
 
@@ -67,7 +57,7 @@ package ftc.evlib.hardware.motors;
 /**
  * This file was made by the electronVolts, FTC team 7393
  * Date Created: 9/12/16
- * 
+ * <p>
  * Wrapper class for DcMotor if the motor has an encoder
  * This interface has all the non-encoder methods from the Motor interface plus the ones shown here.
  * It can be passed in where a non-encoder Motor interface is needed.
@@ -86,9 +76,10 @@ public interface MotorEnc extends Motor {
     /**
      * A PID on the motor controller uses the encoder to turn the motor to any encoder position.
      *
-     * @param encoderPosition position in encoder ticks to rotate to
+     * @param encoderTarget      position in encoder ticks to rotate to
+     * @param maxCorrectionPower the max power to run the motor at when turning to the position
      */
-    void setPosition(int encoderPosition);
+    void setPosition(int encoderTarget, double maxCorrectionPower);
 
     /**
      * Set the encoder zero point to the current encoder value
