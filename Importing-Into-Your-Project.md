@@ -11,4 +11,18 @@ dependencies {
 }
 ```
 
+Attaching the source (Optional):
+
+1. [Download the repository as a zip file](https://github.com/FTC7393/EVLib/archive/master.zip) and extract it.
+
+2. When a yellow bar appears at the top of the screen:
+
+  ![Decompiled .class file, bytecode version: 51.0 (Java 7)](http://www.gearbox4h.org/images/attachSources.png)
+
+3. Click on the blue link that says "Choose Sources..." and a window will pop up.
+
+  ![attach sources window](http://www.gearbox4h.org/images/attachSources2.png)
+
+4. Choose the "EVLib-master/EVLib/src/main/java directory" from the file you downloaded.
+
 You are done! You can look at the [[Sample Code]] to get you started on using the library.
