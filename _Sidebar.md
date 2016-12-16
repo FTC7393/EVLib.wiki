@@ -13,3 +13,4 @@ This guide will step through the basics of how to set up OpModes using EVLib.
 9. [[Adding Servos to the Configuration]]
 10. [[Adding Servos to TeleOp]]
 11. [[Adding Servos to Autonomous]]
+12. [[Vuforia and OpenCV Beacon Color Detection]]
