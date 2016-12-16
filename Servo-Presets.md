@@ -16,6 +16,7 @@ The way these two features are implemented is that each servo has an enum of pre
 
 and each RobotCfg has a list of servos, each of which has a hardware name (such as ```"armServo"```) and a list of presets determined from the enum (such as ```ArmServoPresets.values()```):
 ```java
+
     /**
      * defines all the servos on the robot
      */
@@ -41,6 +42,13 @@ and each RobotCfg has a list of servos, each of which has a hardware name (such 
         public Enum[] getPresets() {
             return presets;
         }
+
+        @Override
+        public Class<? extends RobotCfg> getRobotCfg() {
+            return SampleRobotCfg.class;
+        }
+
+
     }
 ```
 
@@ -72,10 +80,9 @@ import ftc.evlib.opmodes.AbstractServoTuneOp;
  * Press start to save the current preset of the current servo to the current value.
  *
  * The presets are saved in files that are retrieved when you run other opmodes to find the value of each preset.
- *
  */
 
-@TeleOp(name="SampleServoTuneOp")
+@TeleOp(name = "SampleServoTuneOp V3")
 public class SampleServoTuneOp extends AbstractServoTuneOp {
     @Override
     protected RobotCfg createRobotCfg() {
