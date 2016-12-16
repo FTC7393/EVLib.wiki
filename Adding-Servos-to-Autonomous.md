@@ -186,4 +186,4 @@ public class SampleAuto extends AbstractAutoOp<SampleRobotCfg> {
 }
 ```
 
-This concludes the tutorial for now. Check back later for more updates and sample code, or check out the [[Features]] page for other things you can do with EVLib.
+The next step in the tutorial is [[Vuforia and OpenCV Beacon Color Detection]].
