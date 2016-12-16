@@ -30,7 +30,7 @@ Note: The documentation is incomplete and most features only have basic informat
 * [[averaging analog sensors|AveragedSensor]]
 * [[global telemetry|Telem]]
 * [[step timer for logging|StepTimer]]
-* [[(very) basic file utilities|FileUtil]]
+* [[file utilities|FileUtil]]
 * [[LineSensorArray]] that uses the i2c [SparkFun Line Follower Array](https://www.sparkfun.com/products/13582)
 * [[frame grabbing with Vuforia|Vuforia Frame Grabbing]]
 * [[image processing with Vuforia|Vuforia Image Processing]]
