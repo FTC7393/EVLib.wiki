@@ -77,7 +77,8 @@ import ftc.electronvolts.util.units.Angle;
  * @see Angle
  */
 public interface RotationControl {
-    double DEFAULT_MAX_ANGULAR_SPEED = 0.8; //0.5;
+    double DEFAULT_MAX_ANGULAR_SPEED = 0.5;
+//    double DEFAULT_MAX_ANGULAR_SPEED = 0.8;
 
     /**
      * update the rotational velocity
@@ -106,6 +107,34 @@ There are factory classes for the TranslationControl and RotationControl:
 
 They create the controllers such as the gyro stabilization, line following, and also controllers that return constant values for dead reckoning.
 
+For controllers that control the rotation and translation, there is an abstract class called XYRControl that combines both the RotationControl and TranslationControl interfaces.
+
+[ftc/evlib/hardware/control/XYRControl.java](https://github.com/FTC7393/EVLib/blob/master/EVLib/src/main/java/ftc/evlib/hardware/control/XYRControl.java)
+```java
+package ftc.evlib.hardware.control;
+
+import ftc.electronvolts.util.units.Angle;
+
+/**
+ * This file was made by the electronVolts, FTC team 7393
+ * Date Created: 12/14/16
+ *
+ * Controls both the translation (x and y) and the rotation (r) of a robot with mecanum wheels
+ *
+ * @see RotationControl
+ * @see TranslationControl
+ * @see XYRControls
+ */
+public abstract class XYRControl implements RotationControl, TranslationControl {
+    @Override
+    public Angle getPolarDirectionCorrection() {
+        return Angle.zero();
+    }
+}
+```
+
+The factory class for XYRControl is [ftc/evlib/hardware/control/XYRControls.java](https://github.com/FTC7393/EVLib/blob/master/EVLib/src/main/java/ftc/evlib/hardware/control/XYRControls.java)
+
 Now we need to take the value from the TranslationControl and RotationControl and pass them to the MecanumMotors. This is done by MecanumControl:
 
 [ftc/evlib/hardware/control/MecanumControl.java](https://github.com/FTC7393/EVLib/blob/master/EVLib/src/main/java/ftc/evlib/hardware/control/MecanumControl.java)
@@ -120,7 +149,7 @@ import ftc.evlib.hardware.motors.MecanumMotors;
 /**
  * This file was made by the electronVolts, FTC team 7393
  * Date Created: 9/19/16
- * 
+ * <p>
  * Manages what algorithms control the rotation and translation of the mecanum wheels
  * This allows you to mix and match rotation and translation (x and y) controllers and change them whenever you want
  *
@@ -157,7 +186,17 @@ public class MecanumControl {
      * @param mecanumMotors the motors to control
      */
     public MecanumControl(MecanumMotors mecanumMotors) {
-        this(mecanumMotors, RotationControls.zero(), TranslationControls.zero());
+        this(mecanumMotors, XYRControls.ZERO);
+    }
+
+    /**
+     * create a MecanumControl and immediately start using an XYR control
+     *
+     * @param mecanumMotors the motors to control
+     * @param xyrControl    how to command the motors' rotation and translation
+     */
+    public MecanumControl(MecanumMotors mecanumMotors, XYRControl xyrControl) {
+        this(mecanumMotors, xyrControl, xyrControl);
     }
 
     /**
@@ -217,12 +256,22 @@ public class MecanumControl {
     }
 
     /**
+     * Set both translation and rotation controls to the same object
+     *
+     * @param xyrControl the controller that determines both the translation and rotation
+     */
+    public void setControl(XYRControl xyrControl) {
+        this.translationControl = xyrControl;
+        this.rotationControl = xyrControl;
+    }
+
+    /**
      * stop the motors
      */
-    public void stopMotors() {
-        translationControl = TranslationControls.zero();
-        rotationControl = RotationControls.zero();
-        mecanumMotors.stopMotors();
+    public void stop() {
+        translationControl = TranslationControls.ZERO;
+        rotationControl = RotationControls.ZERO;
+        mecanumMotors.stop();
     }
 
     /**
@@ -239,16 +288,22 @@ public class MecanumControl {
      */
     public void act() {
         translationWorked = translationControl.act();
-        rotationWorked = rotationControl.act();
+
+        //in case the same object is passed in that implements both controllers
+        if (translationControl == rotationControl) {
+            rotationWorked = translationWorked;
+        } else {
+            rotationWorked = rotationControl.act();
+        }
 
         Vector2D translation = translationControl.getTranslation();
 
         double velocity = translation.getLength();
-        double direction = translation.getDirection().radians() +
+        double directionRads = translation.getDirection().radians() +
                 rotationControl.getPolarDirectionCorrection().radians();
 
-        velocityX = velocity * Math.cos(direction);
-        velocityY = velocity * Math.sin(direction);
+        velocityX = velocity * Math.cos(directionRads);
+        velocityY = velocity * Math.sin(directionRads);
 
         velocityR = rotationControl.getVelocityR();
 
@@ -259,6 +314,7 @@ public class MecanumControl {
         );
 
         mecanumMotors.mecanumDrive();
+        mecanumMotors.update();
     }
 
     /**
@@ -294,6 +350,14 @@ public class MecanumControl {
      */
     public double getVelocityR() {
         return velocityR;
+    }
+
+    public RotationControl getRotationControl() {
+        return rotationControl;
+    }
+
+    public TranslationControl getTranslationControl() {
+        return translationControl;
     }
 }
 ```
