@@ -2,7 +2,7 @@ If you are just starting out with FTC, using this library to its fullest extend 
 
 1. [[Edge detection on the joystick buttons|GamepadManager]]. It might not seem like a big deal, but we spent too much time with flags and nested if statements before moving the edge detection to a dedicated class.
 
-2. [[Management of the motor directions|Creating Motors]]. A few teams last season had trouble with their motors turning in the wrong direction during autonomous. The EVLib can "wrap" a DcMotor object into either a Motor object (no encoder) or a MotorEnc object. This makes whether or not the motor has an encoder and the direction of the motor easy to tell.
+2. [[Management of the motor commands|Creating Motors]]. The EVLib can "wrap" a DcMotor object into either a Motor object (no encoder) or a MotorEnc object. This wrapper class receives your commands and sends them when you call the update() method.
 
 [/sample/v0/SampleTeleOp.java](https://github.com/FTC7393/EVLib/blob/master/sample/v0/SampleTeleOp.java)
 ```java
