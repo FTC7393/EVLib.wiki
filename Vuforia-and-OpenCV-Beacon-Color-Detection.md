@@ -141,3 +141,5 @@ public class SampleVuforiaOp extends AbstractAutoOp<RobotCfg> {
     }
 }
 ```
+
+This concludes the tutorial for now. Check back later for more updates and sample code, or check out the [[Features]] page for other things you can do with EVLib.
