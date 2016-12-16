@@ -3,10 +3,12 @@ Vuforia and OpenCV are image processing libraries. [Vuforia](https://www.vuforia
 [OpenCV](http://opencv.org/) is an open source library that is more low-level, and because of this it is possible to write the procedures yourself and optimize them for better performance.
 
 Before you can use this example, you have to:
+
 * Set up OpenCV. A guide is available on our website at http://www.gearbox4h.org/opencv/
 * Create a Vuforia developer account and get a license key from https://developer.vuforia.com/license-manager
 
 This example uses EVLib functionality to:
+
 * Initialize Vuforia
 * Find the "Gears" beacon target image (this is controlled by the TeamColor.RED input)
 * Crop the beacon out of the frame based on the target image location
