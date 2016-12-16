@@ -9,7 +9,7 @@ package ftc.evlib.hardware.motors;
 /**
  * This file was made by the electronVolts, FTC team 7393
  * Date Created: 9/11/16
- * <p>
+ * 
  * Wrapper class for the DcMotor.
  * This represents the functions a motor without an encoder can do.
  *
@@ -57,7 +57,7 @@ package ftc.evlib.hardware.motors;
 /**
  * This file was made by the electronVolts, FTC team 7393
  * Date Created: 9/12/16
- * <p>
+ * 
  * Wrapper class for DcMotor if the motor has an encoder
  * This interface has all the non-encoder methods from the Motor interface plus the ones shown here.
  * It can be passed in where a non-encoder Motor interface is needed.
