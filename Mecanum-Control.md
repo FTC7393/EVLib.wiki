@@ -149,7 +149,7 @@ import ftc.evlib.hardware.motors.MecanumMotors;
 /**
  * This file was made by the electronVolts, FTC team 7393
  * Date Created: 9/19/16
- * <p>
+ * 
  * Manages what algorithms control the rotation and translation of the mecanum wheels
  * This allows you to mix and match rotation and translation (x and y) controllers and change them whenever you want
  *
