@@ -1,5 +1,3 @@
-Note: The documentation is incomplete and most features only have basic information.
-
 ## Features
 * [[robot configuration|Robot Configuration]]
 * [[the Motor interfaces|Motor and MotorEnc]]
@@ -33,7 +31,7 @@ Note: The documentation is incomplete and most features only have basic informat
 * [[file utilities|FileUtil]]
 * [[LineSensorArray]] that uses the i2c [SparkFun Line Follower Array](https://www.sparkfun.com/products/13582)
 * [[frame grabbing with Vuforia|Vuforia Frame Grabbing]]
-* [[image processing with Vuforia|Vuforia Image Processing]]
+* [[image processing with Vuforia|Vuforia and OpenCV Beacon Color Detection]]
 * [[Joystick Recorder]] for "playback" in autonomous
 
 ## Planned Features
