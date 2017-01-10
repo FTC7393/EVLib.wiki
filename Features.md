@@ -36,3 +36,5 @@
 
 ## Planned Features
 * [[TaskWeb]] to manage executing and moving between multiple tasks on the field
+* [[Particle Detection]] for autonomous recollection
+* [[Position Tracker]] to read encoders for position info and return to a set location after driving
