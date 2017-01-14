@@ -1,3 +1,5 @@
+EVLib includes the [state-machine-framework](https://github.com/FTC7393/state-machine-framework/wiki), so all the features of the state-machine-framework can be used from EVLib.
+
 ## Features
 * [[robot configuration|Robot Configuration]]
 * [[the Motor interfaces|Motor and MotorEnc]]
