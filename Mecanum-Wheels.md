@@ -2,7 +2,7 @@ Before you read this, it might be helpful to read about the [[NMotors]] class fi
 
 Mecanum wheels use diagonal forces to move in any direction. Here is a diagram of the direction of the force of each wheel when moving forward:
 
-![This image link is broken. google "mecanum wheels force diagram"](http://www.gearbox4h.org/images/mecanumWheels.png)
+![mecanum force diagram](https://github.com/FTC7393/EVLib/blob/master/images/mecanum.png?raw=true)
 
 To drive forward/backward, you just power all the wheels forward/backward.
 To turn right, you power the right wheels backward and the left wheels forward, just like normal wheels.
