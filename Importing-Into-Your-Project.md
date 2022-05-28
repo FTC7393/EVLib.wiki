@@ -17,11 +17,11 @@ Attaching the source (Optional):
 
 2. When a yellow bar appears at the top of the screen:
 
-  ![Decompiled .class file, bytecode version: 51.0 (Java 7)](http://www.gearbox4h.org/images/attachSources.png)
+![Decompiled .class file](https://github.com/FTC7393/EVLib/blob/master/images/attach.png?raw=true)
 
 3. Click on the blue link that says "Choose Sources..." and a window will pop up.
 
-  ![attach sources window](http://www.gearbox4h.org/images/attachSources2.png)
+![attach sources window](https://github.com/FTC7393/EVLib/blob/master/images/attach2.png?raw=true)
 
 4. Choose the "EVLib-master/EVLib/src/main/java directory" from the file you downloaded.
 
