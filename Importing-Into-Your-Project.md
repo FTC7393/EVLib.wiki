@@ -17,11 +17,11 @@ Attaching the source (Optional):
 
 2. When a yellow bar appears at the top of the screen:
 
-![Decompiled .class file](https://github.com/FTC7393/EVLib/blob/master/images/attach.png?raw=true)
+![Decompiled .class file](https://github.com/FTC7393/EVLib/blob/master/images/attach.png)
 
 3. Click on the blue link that says "Choose Sources..." and a window will pop up.
 
-![attach sources window](https://github.com/FTC7393/EVLib/blob/master/images/attach2.png?raw=true)
+![attach sources window](https://github.com/FTC7393/EVLib/blob/master/images/attach2.png)
 
 4. Choose the "EVLib-master/EVLib/src/main/java directory" from the file you downloaded.
 
